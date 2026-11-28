@@ -1,4 +1,4 @@
-.Dd September 2026
+.Dd November 2026
 .Dt COTTON 1
 .Os cotton 0.1.1
 .Sh NAME
@@ -13,7 +13,7 @@
 
 cotton is a small stack machine for the cot(5) programming language (inspired by Lua, Forth and Uxntal) written in C99
 
-cotton's internals consist of 7 files (as of cotton 0.1.1) which are:
+cotton's internals consist of 21 files (counting with headers) (as of cotton 0.1.1) which are:
 
 .Ss src/
 .Bl -tag -width "main.c"
@@ -24,13 +24,30 @@ Handles the core operations of cotton: initializing the state, and, pushing and 
 .It Ic cotton.h 
 Has the Cotton struct, contains the cog types, opcode definitions and the specs for Cotton
 .It Ic cogs.c
-Has the builtin and runtime keycogs
+Lists all the builtin and immediate cogs Cotton knows about
 .It Ic cogs.h 
-Declares the keycogs so they can be used elsewhere inside of Cotton
+Declares the cogs so they can be used elsewhere inside of Cotton
 .It Ic interpreter.c
 For the compiler and the runtime for Cotton
 .It Ic interpreter.h
 Where cotton_compile and cotton_run are declared to be used in loom.c
+.Ss src/cogs/
+.Bl -tag -width "arithmetic.c"
+.It Ic arithmetic.c
+Has all arithmetic cogs
+.It Ic comparison.c
+Has all comparison cogs
+.It Ic logic.c
+Has all boolean and logical cogs
+.It Ic stack.c
+Has all stack (manipulating) cogs
+.It Ic memory.c
+Has all variable storage and retrieval cogs
+.It Ic output.c
+Has all output and debugging cogs
+.It Ic immediate.c
+Has all control flow and compilation cogs
+.El
 .El
 
 as of now it only compiles cot programs, but, i do intend to add the option to compile cot programs to uxntal in the future (IF i ever figure that out and IF i still have that goal by then) :P

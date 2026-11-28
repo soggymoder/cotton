@@ -19,7 +19,7 @@ cotton <file.cot>
 
 ### docs
 
-doccumentation for (cot)ton can be found inside of the `docs` folder of the repo!! make sure you have `mandoc` so you can read them.,., or just, idk, read them RAW, you do you xP
+documentation for (cot)ton can be found inside of the `docs` folder of the repo!! make sure you have `mandoc` so you can read them.,., or just, idk, read them RAW, you do you xP
 
 as stated in the docs, since cotton still hasn't reached a stable release + knowing how i change my mind very easily, the language might be a bit unstable for the time being and hence stuff might change quite a bit between releases, so, i'll try to keep the docs up-to-date with upmost priority so everything is properly doccumented :)
 
@@ -37,4 +37,4 @@ this is (cot)ton's mascot!! his name is ton!! he was drawn by me using old cotto
 
 ### misc
 
-did yuo knuow,.., did.,., did yuo know that if you use void linux you can get cotton from xbps-src.., yeag,., you should totally check out ![my very awesome overlay](https://git.ouppyawa.xyz/null-pkgs.git/),., eyes emoji,,. ooooooo..,,
+did yuo knuow,.., did.,., did yuo know that if you use void linux you can get cotton from xbps-src.., yeag,., you should totally check out [my very awesome overlay](https://git.ouppyawa.xyz/null-pkgs.git/),., eyes emoji,,. ooooooo..,,
