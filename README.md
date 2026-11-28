@@ -7,9 +7,11 @@ cotton is a passion hobby project being made solely by me, so, dont expect anyth
 ## building cotton
 
 ```
-meson setup build
-ninja -C build
+make
+make install
 ```
+
+(By default, `make install` installs cotton to `/usr/local`)
 
 ## running cotton
 
