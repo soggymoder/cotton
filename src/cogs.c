@@ -1,5 +1,5 @@
 #include "cotton.h"
-#include <stdio.h>
+#include "stdio.h"
 #include "cogs/arithmetic.h"
 #include "cogs/comparison.h"
 #include "cogs/logic.h"
@@ -37,10 +37,12 @@ Cog builtins[] = {
 	{NULL, NULL}
 };
 
-Cog immediates [] = {
-    {"if", cog_if},
-    {"else", cog_else},
-    {"end", cog_end},
-    {"loop", cog_loop},
-    {"until", cog_until},
+Cog immediates[] = {
+	{"if", cog_if},
+	{"else", cog_else},
+	{"end", cog_end},
+	{"loop", cog_loop},
+	{"until", cog_until},
+	{"stop", cog_stop},
+	{NULL, NULL}
 };

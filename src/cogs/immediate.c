@@ -24,13 +24,13 @@ void cog_else
         return;
     }
 
-    int if_target = c->ctrl_stack[--c->ctrl_stack_ptr];
+    int if_placeholder = c->ctrl_stack[--c->ctrl_stack_ptr];
 
     c->mem[c->mem_len++] = OP_JMP;
     c->ctrl_stack[c->ctrl_stack_ptr++] = c->mem_len;
     c->mem[c->mem_len++] = 0;
 
-    c->mem[if_target] = c->mem_len;
+    c->mem[if_placeholder] = c->mem_len;
 }
 
 void cog_end
@@ -49,14 +49,60 @@ void cog_end
 void cog_loop
 (Cotton *c)
 {
+	if (c->ctrl_stack_ptr + 2 > CTRL_STACK_SIZE) {
+
+		fprintf(stderr, "cotton: (control) stack overflow,., like the website,.., :<\n");
+		return;
+	}
+
 	c->ctrl_stack[c->ctrl_stack_ptr++] = c->mem_len;
+
+	// this way i can keep track of how many stops are pending
+	c->ctrl_stack[c->ctrl_stack_ptr++] = c->jmp_stack_ptr;
 }
 
 void cog_until
 (Cotton *c)
 {
-	int loop_back = c->ctrl_stack[--c->ctrl_stack_ptr];
+	if (c->ctrl_stack_ptr < 2) {
+
+		fprintf(stderr, "cotton: i found an until without a matching loop to go with it.. u lost smth??\n");
+		return;
+	}
+
+	int stop_start = c->ctrl_stack[--c->ctrl_stack_ptr];
+	int loop_start = c->ctrl_stack[--c->ctrl_stack_ptr];
 
 	c->mem[c->mem_len++] = OP_FJMP;
-	c->mem[c->mem_len++] = loop_back;
+	c->mem[c->mem_len++] = loop_start;
+
+	while (c->jmp_stack_ptr > stop_start) {
+		
+		int stop_placeholder = c->jmp_stack[c->jmp_stack_ptr - 1];
+		c->mem[stop_placeholder] = c->mem_len;
+
+		--c->jmp_stack_ptr;
+	}
+}
+
+// i wanted to call this cog "leave" like in forth, but, i think stop is also good and its more original for cot me thinks :o
+void cog_stop
+(Cotton *c)
+{
+	if (c->jmp_stack_ptr >= JMP_STACK_SIZE) {
+
+		fprintf(stderr, "cotton: jump stack overflow :<\n");
+		return;
+	}
+
+	c->mem[c->mem_len++] = OP_JMP;
+	c->jmp_stack[c->jmp_stack_ptr++] = c->mem_len;
+	
+	c->mem[c->mem_len++] = 0;
+}
+
+void cog_continue
+(Cotton *c)
+{
+	// ill figure this out tomorrow
 }

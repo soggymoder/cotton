@@ -4,10 +4,11 @@
 void cotton_init
 (Cotton *c) 
 {
-    c->stack_ptr = 0;
-    c->ctrl_stack_ptr = 0;
-    c->instruction_ptr = 0;
-    c->mem_len = 0;
+	c->stack_ptr = 0;
+	c->ctrl_stack_ptr = 0;
+	c->jmp_stack_ptr = 0;
+	c->instruction_ptr = 0;
+	c->mem_len = 0;
 
     for (int i = 0; i < INT_VARS_SIZE; i++) {
         

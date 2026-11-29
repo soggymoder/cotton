@@ -18,4 +18,7 @@ void cog_loop
 void cog_until
 (Cotton *c);
 
+void cog_stop
+(Cotton *c);
+
 #endif

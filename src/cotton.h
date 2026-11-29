@@ -12,9 +12,9 @@
 
 #define STACK_SIZE      256
 #define CTRL_STACK_SIZE 64
+#define JMP_STACK_SIZE	64
 #define MEM_SIZE        4096
 #define INT_VARS_SIZE   256
-#define STR_VARS_SIZE   256
 
 typedef struct Cotton Cotton;
 
@@ -28,20 +28,20 @@ typedef struct {
 struct Cotton {
 
 	int stack[STACK_SIZE];
-    int stack_ptr;
+	int stack_ptr;
 
-    int ctrl_stack[CTRL_STACK_SIZE];
-    int ctrl_stack_ptr; 
+	int ctrl_stack[CTRL_STACK_SIZE];
+	int ctrl_stack_ptr;
 
-    int mem[MEM_SIZE];
-    int instruction_ptr;
-    int mem_len;
+	int jmp_stack[JMP_STACK_SIZE];
+	int jmp_stack_ptr;
 
-    int  int_vars[INT_VARS_SIZE];
+	int mem[MEM_SIZE];
+	int instruction_ptr;
+	int mem_len;
+
+	int  int_vars[INT_VARS_SIZE];
 	bool int_vars_assigned[INT_VARS_SIZE];
-
-	int str_vars[STR_VARS_SIZE];
-	bool str_vars_assigned[STR_VARS_SIZE];
 };
 
 void cotton_init
