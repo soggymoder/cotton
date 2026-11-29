@@ -1,8 +1,3 @@
-/* I eventually need to split this file before it gets too big, i'll keep this comment here as a mental reminder,.,
-ooooo get off your ass dani ooooo go work ooooo dani you're a bum oooooo oooooo you suckkk oooooooo,., sorry me.., */
-
-// FUTURE DANI HERE !!! I DID IT !!! I GOT OFF MY LAZY ASS !!! RAGHHHHHHHHHHHHHH
-
 #include "cotton.h"
 #include "interpreter.h"
 #include "cogs.h"
@@ -46,12 +41,6 @@ void cotton_compile
                     break;
                 }
 
-                else if (line[i] == '\0') {
-
-                    fprintf(stderr, "cotton: you forgot to close a string.. i cant compile the file until you fix it :P\n");
-                    return;
-                }
-
             }
 
             c->mem[c->mem_len++] = OP_PUSH_STR;
@@ -65,7 +54,6 @@ void cotton_compile
                         
             i++;
         }
-
 
 		// now it resumes to it's usual "reading words character by character" behaviour :P
 
@@ -87,11 +75,8 @@ void cotton_compile
             /* This is subjective to change but i thought that using ? for conditionals so stuff reads out as
             "is this happening? if so, then, blah blah blah" was a good idea, atleast sounded good in my head :P*/
 
-            if (strcmp(tok, "?") == 0) {
+            if (strcmp(tok, "?") != 0) {
             // oh yeah, also, this doesn't really do anything, its just here to make if statements look nicer x3 
-            }
-
-            else {            
 
                 int found_immediate = 0;
 
@@ -108,18 +93,18 @@ void cotton_compile
 
                 if (!found_immediate) {
                     
-                    int is_num = 1;
+                    int is_int = 1;
                     
                     for (int j = 0; tok[j]; j++) {
                         
                         if (!isdigit(tok[j]) && !(j == 0 && tok[j] == '-' && tok[1] != '\0')) {
 
-                            is_num = 0;
+                            is_int = 0;
                             break;
                         }
                     }
 
-                    if (is_num) {
+                    if (is_int) {
 
                         c->mem[c->mem_len++] = OP_PUSH_INT;
                         c->mem[c->mem_len++] = atoi(tok);
@@ -127,7 +112,7 @@ void cotton_compile
 
                     else {
                         
-                        int found = 0;
+                        int found_builtin = 0;
 
                         for (int j = 0; builtins[j].name != NULL; j++) {
                             
@@ -136,12 +121,12 @@ void cotton_compile
                                 c->mem[c->mem_len++] = OP_CALL;
                                 c->mem[c->mem_len++] = j;
 
-                                found = 1;
+                                found_builtin = 1;
                                 break;
                             }
                         }
 
-                        if (!found) {
+                        if (!found_builtin) {
 
                             fprintf(stderr, "cotton: sorry, i don't know what \"%s\" means :(\n", tok);
                         }
@@ -191,8 +176,9 @@ void cotton_run
             }
 
             case OP_JMP: {
-                
-                c->instruction_ptr = c->mem[c->instruction_ptr];
+				
+				int target = c->mem[c->instruction_ptr++];
+				c->instruction_ptr = target;
                 break;
             }
 

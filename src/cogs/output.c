@@ -67,13 +67,9 @@ void cog_dotvars
 			continue;
 		}
 
-		else if (c->int_vars_assigned[i]) {
+		printf("[%d]\n", c->int_vars[i]);
 
-			printf("[%d]\n", c->int_vars[i]);
-
-			var_finder = true;
-		}
-
+		var_finder = true;
 	}
 
 	if ( var_finder == false) {
