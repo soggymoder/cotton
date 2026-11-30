@@ -21,4 +21,7 @@ void cog_until
 void cog_stop
 (Cotton *c);
 
+void cog_continue
+(Cotton *c);
+
 #endif

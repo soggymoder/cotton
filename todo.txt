@@ -1,0 +1,17 @@
+gonna use this file for just ideas for stuff i wanna add to (cot)ton and maybe bugs i have collected and wanna fix eventually
+
+stuff i wanna add / look into at some point (in no specific order):
+- mess around with user defined cogs, was pondering smth like uxn tal's macros,, ( was pondering about the syntax being smth like :C (ucog name) (ucog body) C: )
+- bitwise cogs?
+- memory cogs?
+- VERY basic string support (on the fence about it)
+- some sort of tables like in lua
+- a repl (wayyyyyy in the future)
+- a browser cot interpreter (js my beloathed) (wayyyyyyyy in the future)
+
+bugs / stuff to fix:
+- nothing yet
+
+hotel:
+-trivago
+

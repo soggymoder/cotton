@@ -70,16 +70,28 @@ void cog_until
 		return;
 	}
 
-	int stop_start = c->ctrl_stack[--c->ctrl_stack_ptr];
-	int loop_start = c->ctrl_stack[--c->ctrl_stack_ptr];
+	int jmp_start = c->ctrl_stack[--c->ctrl_stack_ptr];
+	int loop_start = c->ctrl_stack[--c->ctrl_stack_ptr];	
+	int until_address = c->mem_len;
 
 	c->mem[c->mem_len++] = OP_FJMP;
 	c->mem[c->mem_len++] = loop_start;
 
-	while (c->jmp_stack_ptr > stop_start) {
+	while (c->jmp_stack_ptr > jmp_start) {
 		
-		int stop_placeholder = c->jmp_stack[c->jmp_stack_ptr - 1];
-		c->mem[stop_placeholder] = c->mem_len;
+		int jmp_placeholder = c->jmp_stack[c->jmp_stack_ptr - 1];
+
+		if (jmp_placeholder < 0) {
+			
+			// doing this so i can flip the value of the address around so i can index the memory array with it
+			int address = -jmp_placeholder;
+			c->mem[address] = c->mem_len;
+		}
+
+		else {
+			
+			c->mem[jmp_placeholder] = until_address;
+		}
 
 		--c->jmp_stack_ptr;
 	}
@@ -96,7 +108,8 @@ void cog_stop
 	}
 
 	c->mem[c->mem_len++] = OP_JMP;
-	c->jmp_stack[c->jmp_stack_ptr++] = c->mem_len;
+	// since stop and continue use the jump stack, i've decided that to differentiate them on until's logic, stop gets a negative value and continue gets a positive value xP
+	c->jmp_stack[c->jmp_stack_ptr++] = -c->mem_len;
 	
 	c->mem[c->mem_len++] = 0;
 }
@@ -104,5 +117,14 @@ void cog_stop
 void cog_continue
 (Cotton *c)
 {
-	// ill figure this out tomorrow
+	if (c->jmp_stack_ptr >= JMP_STACK_SIZE) {
+
+		fprintf(stderr, "cotton: jump stack overflow :<\n");
+		return;
+	}
+
+	c->mem[c->mem_len++] = OP_JMP;
+	c->jmp_stack[c->jmp_stack_ptr++] = c->mem_len;
+
+	c->mem[c->mem_len++] = 0;
 }

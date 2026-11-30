@@ -44,5 +44,6 @@ Cog immediates[] = {
 	{"loop", cog_loop},
 	{"until", cog_until},
 	{"stop", cog_stop},
+	{"cont", cog_continue},
 	{NULL, NULL}
 };

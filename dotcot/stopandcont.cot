@@ -1,0 +1,19 @@
+-- this should only print even numbers,,
+-- future dani here, it does, it works!! yay!!
+
+0 0 ->
+
+loop
+0 0 @ 1 + ->
+0 @ 9 > if
+stop
+end
+
+0 @ 2 % 0 = if
+0
+cont
+end
+
+0 @ .n
+0
+until
