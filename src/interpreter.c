@@ -18,7 +18,7 @@ void cotton_compile
 
     while (line[i] != '\0') {
 
-        if (c->mem_len >= MEM_SIZE - 2) {
+        if (c->comp_mem_len >= COMP_MEM_SIZE - 2) {
 
         	fprintf(stderr, "cotton: i have ran out of memory.. can't compile anymore :<\n");        	
             return;
@@ -43,14 +43,14 @@ void cotton_compile
 
             }
 
-            c->mem[c->mem_len++] = OP_PUSH_STR;
+            c->comp_mem[c->comp_mem_len++] = OP_PUSH_STR;
 
             for (int j = string_start; line[j] != '\0'; j++) {
 
-                c->mem[c->mem_len++] = line[j];
+                c->comp_mem[c->comp_mem_len++] = line[j];
             }
 
-			c->mem[c->mem_len++] = '\0';
+			c->comp_mem[c->comp_mem_len++] = '\0';
                         
             i++;
         }
@@ -72,71 +72,64 @@ void cotton_compile
             
             char *tok = line + tok_start;
 
-            /* This is subjective to change but i thought that using ? for conditionals so stuff reads out as
-            "is this happening? if so, then, blah blah blah" was a good idea, atleast sounded good in my head :P*/
+            int found_immediate = 0;
 
-            if (strcmp(tok, "?") != 0) {
-            // oh yeah, also, this doesn't really do anything, its just here to make if statements look nicer x3 
+            for (int j = 0; immediates[j].name != NULL; j++) {
 
-                int found_immediate = 0;
+                if (strcmp(tok, immediates[j].name) == 0) {
 
-                for (int j = 0; immediates[j].name != NULL; j++) {
+                    immediates[j].code(c);
 
-                    if (strcmp(tok, immediates[j].name) == 0) {
+                    found_immediate = 1;
+                    break;
+                }
+            }
 
-                        immediates[j].code(c);
+            if (!found_immediate) {
+                    
+                int is_int = 1;
+                    
+                for (int j = 0; tok[j]; j++) {
+                        
+                    if (!isdigit(tok[j]) && !(j == 0 && tok[j] == '-' && tok[1] != '\0')) {
 
-                        found_immediate = 1;
+                        is_int = 0;
                         break;
                     }
                 }
 
-                if (!found_immediate) {
-                    
-                    int is_int = 1;
-                    
-                    for (int j = 0; tok[j]; j++) {
-                        
-                        if (!isdigit(tok[j]) && !(j == 0 && tok[j] == '-' && tok[1] != '\0')) {
+                if (is_int) {
 
-                            is_int = 0;
+                    c->comp_mem[c->comp_mem_len++] = OP_PUSH_INT;
+                    c->comp_mem[c->comp_mem_len++] = atoi(tok);
+                } 
+
+                else {
+                        
+                    int found_builtin = 0;
+
+                    for (int j = 0; builtins[j].name != NULL; j++) {
+                            
+                        if (strcmp(tok, builtins[j].name) == 0) {
+
+                            c->comp_mem[c->comp_mem_len++] = OP_CALL;
+                            c->comp_mem[c->comp_mem_len++] = j;
+
+                            found_builtin = 1;
                             break;
                         }
                     }
 
-                    if (is_int) {
+                    if (!found_builtin) {
 
-                        c->mem[c->mem_len++] = OP_PUSH_INT;
-                        c->mem[c->mem_len++] = atoi(tok);
-                    } 
-
-                    else {
-                        
-                        int found_builtin = 0;
-
-                        for (int j = 0; builtins[j].name != NULL; j++) {
-                            
-                            if (strcmp(tok, builtins[j].name) == 0) {
-
-                                c->mem[c->mem_len++] = OP_CALL;
-                                c->mem[c->mem_len++] = j;
-
-                                found_builtin = 1;
-                                break;
-                            }
-                        }
-
-                        if (!found_builtin) {
-
-                            fprintf(stderr, "cotton: sorry, i don't know what \"%s\" means :(\n", tok);
-                        }
+                        fprintf(stderr, "cotton: sorry, i don't know what \"%s\" means :(\n", tok);
                     }
                 }
             }
 
 			// now i just add this back so that the outer loop doesn't get kirkified broken heart emoji 
-            line[i] = temp;
-        }
+			line[i] = temp;
+		}
     }
 }
 
@@ -145,22 +138,22 @@ void cotton_run
 {
     c->instruction_ptr = 0;
 
-    while (c->instruction_ptr < c->mem_len) {
+    while (c->instruction_ptr < c->comp_mem_len) {
         
-        int op = c->mem[c->instruction_ptr++];
+        int op = c->comp_mem[c->instruction_ptr++];
 
         switch (op) {
 
             case OP_PUSH_INT:
             
-                push(c, c->mem[c->instruction_ptr++]);
+                push(c, c->comp_mem[c->instruction_ptr++]);
                 break;
 
 			case OP_PUSH_STR:
 
 				push(c, c->instruction_ptr);
 
-				while (c->mem[c->instruction_ptr] != '\0') {
+				while (c->comp_mem[c->instruction_ptr] != '\0') {
 
 					c->instruction_ptr++;
 				}
@@ -170,21 +163,21 @@ void cotton_run
 
             case OP_CALL: {
                 
-                int id = c->mem[c->instruction_ptr++];
+                int id = c->comp_mem[c->instruction_ptr++];
                 builtins[id].code(c);
                 break;
             }
 
             case OP_JMP: {
 				
-				int target = c->mem[c->instruction_ptr++];
+				int target = c->comp_mem[c->instruction_ptr++];
 				c->instruction_ptr = target;
                 break;
             }
 
             case OP_FJMP: {
 
-                int target = c->mem[c->instruction_ptr++];
+                int target = c->comp_mem[c->instruction_ptr++];
 
                 if (pop(c) == 0) {
                     
@@ -194,10 +187,6 @@ void cotton_run
                 break;
             }
 
-            case OP_KILL:
-                
-                return;
-
-        }
+		}
     }
 }

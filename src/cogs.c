@@ -1,5 +1,5 @@
 #include "cotton.h"
-#include "stdio.h"
+#include <stdio.h>
 #include "cogs/arithmetic.h"
 #include "cogs/comparison.h"
 #include "cogs/logic.h"
@@ -33,7 +33,6 @@ Cog builtins[] = {
 	{".n", cog_dotnum},
 	{".s", cog_dotstr},
 	{".stk", cog_dotstack},
-	{".vars", cog_dotvars},
 	{NULL, NULL}
 };
 

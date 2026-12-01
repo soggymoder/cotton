@@ -8,17 +8,16 @@ void cotton_init
 	c->ctrl_stack_ptr = 0;
 	c->jmp_stack_ptr = 0;
 	c->instruction_ptr = 0;
-	c->mem_len = 0;
+	c->comp_mem_len = 0;
 
-    for (int i = 0; i < INT_VARS_SIZE; i++) {
-        
-        c->int_vars[i] = 0;
-		c->int_vars_assigned[i] = false;
-    }
+	for (int i = 0; i < DATA_MEM_SIZE; i++) {
+
+		c->data_mem[i] = 0;
+	}
 }
 
 void push
-(Cotton *c, int v) 
+(Cotton *c, int16_t v) 
 {
     if (c->stack_ptr >= STACK_SIZE) {
         
@@ -29,7 +28,7 @@ void push
     c->stack[c->stack_ptr++] = v;
 }
 
-int pop
+int16_t pop
 (Cotton *c) 
 {
     if (c->stack_ptr <= 0) {

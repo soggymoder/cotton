@@ -19,9 +19,9 @@ void cog_dotstr
 {
     int ptr = pop(c);
 
-    while (c->mem[ptr] != '\0') {
+    while (c->comp_mem[ptr] != '\0') {
 
-        printf("%c", c->mem[ptr]);
+        printf("%c", c->comp_mem[ptr]);
         ptr++;
     }
 }
@@ -50,30 +50,5 @@ void cog_dotstack
 
 			printf("[%d]\n", c->stack[i]);
 		}
-	}
-}
-
-void cog_dotvars
-(Cotton *c)
-{
-	bool var_finder = false;
-
-	printf("Vars status:\n");
-
-	for (int i = 0; i < INT_VARS_SIZE; i++) {
-
-		if (c->int_vars_assigned[i] == false) {
-
-			continue;
-		}
-
-		printf("[%d]\n", c->int_vars[i]);
-
-		var_finder = true;
-	}
-
-	if ( var_finder == false) {
-
-		fprintf(stderr, "cotton: no variables have been assigned yet,,\n");
 	}
 }

@@ -1,4 +1,4 @@
-5 3 > ? if 1 . end
-5 3 < ? if 1 . else 0 . end
+5 3 > ? if 1 .n end
+5 3 < ? if 1 .n else 0 .n end
 
 -- testing conditionals,.., 

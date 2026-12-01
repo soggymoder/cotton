@@ -8,10 +8,16 @@ void cog_store
     int num = pop(c);
     int slot = pop(c);
 
-    if (slot >= 0 && slot < INT_VARS_SIZE) {
+	if (num < 0) {
+		
+		// this is here so that there can be negative numbers
+		num += 65536;
+	}
 
-        c->int_vars[slot] = num;
-		c->int_vars_assigned[slot] = true;
+    if (slot >= 0 && slot < DATA_MEM_SIZE - 1) {
+
+        c->data_mem[slot] = num % 256;
+		c->data_mem[slot + 1] = (num / 256) % 256;
    }
 
     else {
@@ -25,9 +31,17 @@ void cog_fetch
 {
     int slot = pop(c);
 
-    if (slot >= 0 && slot < INT_VARS_SIZE) {
+    if (slot >= 0 && slot < DATA_MEM_SIZE - 1) {
 
- 		push(c, c->int_vars[slot]);
+		int num = c->data_mem[slot + 1] * 256 + c->data_mem[slot];
+		
+		// andd this too :P
+		if (num >= 32768) {
+
+			num -= 65536;
+		}
+
+		push(c, num);
     }
 
     else {

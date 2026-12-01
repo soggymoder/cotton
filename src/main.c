@@ -30,8 +30,6 @@ int main
 
     fclose(f);
     
-    c.mem[c.mem_len++] = OP_KILL;
-
     cotton_run(&c);
 
     return 0;

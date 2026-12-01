@@ -10,9 +10,9 @@ void cog_if
         return;
     }
 
-    c->mem[c->mem_len++] = OP_FJMP;
-    c->ctrl_stack[c->ctrl_stack_ptr++] = c->mem_len;
-    c->mem[c->mem_len++] = 0;
+    c->comp_mem[c->comp_mem_len++] = OP_FJMP;
+    c->ctrl_stack[c->ctrl_stack_ptr++] = c->comp_mem_len;
+    c->comp_mem[c->comp_mem_len++] = 0;
 }
 
 void cog_else
@@ -26,11 +26,11 @@ void cog_else
 
     int if_placeholder = c->ctrl_stack[--c->ctrl_stack_ptr];
 
-    c->mem[c->mem_len++] = OP_JMP;
-    c->ctrl_stack[c->ctrl_stack_ptr++] = c->mem_len;
-    c->mem[c->mem_len++] = 0;
+    c->comp_mem[c->comp_mem_len++] = OP_JMP;
+    c->ctrl_stack[c->ctrl_stack_ptr++] = c->comp_mem_len;
+    c->comp_mem[c->comp_mem_len++] = 0;
 
-    c->mem[if_placeholder] = c->mem_len;
+    c->comp_mem[if_placeholder] = c->comp_mem_len;
 }
 
 void cog_end
@@ -43,7 +43,7 @@ void cog_end
     }
 
     int target = c->ctrl_stack[--c->ctrl_stack_ptr];
-    c->mem[target] = c->mem_len;
+    c->comp_mem[target] = c->comp_mem_len;
 }
 
 void cog_loop
@@ -55,7 +55,7 @@ void cog_loop
 		return;
 	}
 
-	c->ctrl_stack[c->ctrl_stack_ptr++] = c->mem_len;
+	c->ctrl_stack[c->ctrl_stack_ptr++] = c->comp_mem_len;
 
 	// this way i can keep track of how many stops are pending
 	c->ctrl_stack[c->ctrl_stack_ptr++] = c->jmp_stack_ptr;
@@ -72,10 +72,10 @@ void cog_until
 
 	int jmp_start = c->ctrl_stack[--c->ctrl_stack_ptr];
 	int loop_start = c->ctrl_stack[--c->ctrl_stack_ptr];	
-	int until_address = c->mem_len;
+	int until_address = c->comp_mem_len;
 
-	c->mem[c->mem_len++] = OP_FJMP;
-	c->mem[c->mem_len++] = loop_start;
+	c->comp_mem[c->comp_mem_len++] = OP_FJMP;
+	c->comp_mem[c->comp_mem_len++] = loop_start;
 
 	while (c->jmp_stack_ptr > jmp_start) {
 		
@@ -85,12 +85,12 @@ void cog_until
 			
 			// doing this so i can flip the value of the address around so i can index the memory array with it
 			int address = -jmp_placeholder;
-			c->mem[address] = c->mem_len;
+			c->comp_mem[address] = c->comp_mem_len;
 		}
 
 		else {
 			
-			c->mem[jmp_placeholder] = until_address;
+			c->comp_mem[jmp_placeholder] = until_address;
 		}
 
 		--c->jmp_stack_ptr;
@@ -107,11 +107,11 @@ void cog_stop
 		return;
 	}
 
-	c->mem[c->mem_len++] = OP_JMP;
+	c->comp_mem[c->comp_mem_len++] = OP_JMP;
 	// since stop and continue use the jump stack, i've decided that to differentiate them on until's logic, stop gets a negative value and continue gets a positive value xP
-	c->jmp_stack[c->jmp_stack_ptr++] = -c->mem_len;
+	c->jmp_stack[c->jmp_stack_ptr++] = -c->comp_mem_len;
 	
-	c->mem[c->mem_len++] = 0;
+	c->comp_mem[c->comp_mem_len++] = 0;
 }
 
 void cog_continue
@@ -123,8 +123,8 @@ void cog_continue
 		return;
 	}
 
-	c->mem[c->mem_len++] = OP_JMP;
-	c->jmp_stack[c->jmp_stack_ptr++] = c->mem_len;
+	c->comp_mem[c->comp_mem_len++] = OP_JMP;
+	c->jmp_stack[c->jmp_stack_ptr++] = c->comp_mem_len;
 
-	c->mem[c->mem_len++] = 0;
+	c->comp_mem[c->comp_mem_len++] = 0;
 }
