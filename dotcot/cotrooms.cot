@@ -5,7 +5,7 @@
 0 0 ->
 loop
 "kurikaesu" .s nl
-0 @ 1 + 0 ->
+0 @ 1 + 0 swap ->
 0 @ 4 =
 until
 
@@ -14,6 +14,6 @@ until
 0 0 ->
 loop
 "furakutaru" .s nl
-0 @ 1 + 0 ->
+0 @ 1 + 0 swap ->
 0 @ 4 =
 until

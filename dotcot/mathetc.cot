@@ -1,0 +1,38 @@
+-- welcome to ton's basics in education and learninggg thats meeeeeeeeeee
+-- im like,, remaking some of the examples in dotcot, so ig imma just dump all these into one file bc they are all mostly used in arithmetic and whatnot so awwa!!111!!
+
+"addition" .s nl
+6 7 + .n nl
+
+"subtraction" .s nl
+30 9 - .n nl
+
+"multiplication" .s nl
+6 7 * .n nl
+
+"division" .s nl
+138 2 / .n nl
+
+"modulo" .s nl
+10 5 % .n nl
+
+"1 > 2" .s nl
+1 2 > .n nl
+
+"1 < 2" .s nl
+1 2 < .n nl
+
+"1 = 1" .s nl
+1 1 = .n nl
+
+"1 != 2" .s nl
+1 2 != .n nl
+
+"true && true" .s nl
+T T && .n nl
+
+"false || true" .s nl
+F T || .n nl
+
+"!false" .s nl
+F ! .n nl
