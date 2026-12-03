@@ -9,6 +9,9 @@ void cog_newline
 void cog_dotnum
 (Cotton *c);
 
+void cog_dotchar
+(Cotton *c);
+
 void cog_dotstr
 (Cotton *c);
 

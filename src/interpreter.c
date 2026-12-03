@@ -55,6 +55,24 @@ void cotton_compile
             i++;
         }
 
+		else if (line[i] == '\'') {
+			
+			int character = line[i + 1];
+
+			if (line[i + 2] != '\'') {
+				
+				fprintf(stderr, "cotton: you seem to have forgotten to close the quotes for a character :P\n");
+				return;
+			}
+
+			// this may be a character but PUSH_INT still does the job so blehh too lazy to make a PUSH_CHAR
+			c->comp_mem[c->comp_mem_len++] = OP_PUSH_INT;
+			c->comp_mem[c->comp_mem_len++] = character;
+
+			// this skips over the rest of the character so that cotton doesnt get stuck !! wowza !!
+			i += 3;
+		}
+
 		// now it resumes to it's usual "reading words character by character" behaviour :P
 
         else {

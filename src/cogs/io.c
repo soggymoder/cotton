@@ -14,6 +14,12 @@ void cog_dotnum
 	printf("%d\n", pop(c));
 }
 
+void cog_dotchar
+(Cotton *c)
+{
+	putchar(pop(c));
+}
+
 void cog_dotstr
 (Cotton *c)
 {

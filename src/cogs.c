@@ -5,7 +5,7 @@
 #include "cogs/logic.h"
 #include "cogs/stack.h"
 #include "cogs/memory.h"
-#include "cogs/output.h"
+#include "cogs/io.h"
 #include "cogs/immediate.h"
 
 Cog builtins[] = {
@@ -31,6 +31,7 @@ Cog builtins[] = {
 	{"@", cog_fetch},
 	{"nl", cog_newline},
 	{".n", cog_dotnum},
+	{".c", cog_dotchar},
 	{".s", cog_dotstr},
 	{".stk", cog_dotstack},
 	{NULL, NULL}
