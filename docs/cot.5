@@ -69,9 +69,11 @@ prints a number
 .It Ic .c
 prints a single character by its ascii character code / just putting it between ` `
 .It Ic .s
-prints a string 
+prints a string
 .It Ic .stk
 prints the current state of the stack - does NOT modify the stack (its meant to be more of a debugging tool of sorts)
+.It Ic .read
+reads a line of text from the terminal, stores it in data memory and then pushes it's starting address to the stack
 .It Ic nl
 meant to be used alongside .n and .s, makes numbers and strings print in a new line 
 .It Ic if

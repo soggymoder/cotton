@@ -51,10 +51,21 @@ void cog_dotstack
 
 			printf("[%d] <- Top\n", c->stack[i]);
 		}
-
+	
 		else {
 
 			printf("[%d]\n", c->stack[i]);
 		}
 	}
+}
+
+void cog_read
+(Cotton *c)
+{
+	if (fgets((char *)c->data_mem, 256, stdin) == NULL) {
+		
+		return;
+	}
+
+	push(c, 0);
 }

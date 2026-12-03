@@ -18,7 +18,7 @@ void cog_dotstr
 void cog_dotstack
 (Cotton *c);
 
-void cog_dotvars
+void cog_read
 (Cotton *c);
 
 #endif

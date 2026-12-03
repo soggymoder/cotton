@@ -34,6 +34,7 @@ Cog builtins[] = {
 	{".c", cog_dotchar},
 	{".s", cog_dotstr},
 	{".stk", cog_dotstack},
+	{".read", cog_read},
 	{NULL, NULL}
 };
 
