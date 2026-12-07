@@ -7,8 +7,11 @@ void cotton_init
 	c->stack_ptr = 0;
 	c->ctrl_stack_ptr = 0;
 	c->jmp_stack_ptr = 0;
+	
+	c->comp_mem_ptr = 0;
 	c->instruction_ptr = 0;
-	c->comp_mem_len = 0;
+
+	c->data_mem_ptr = 0;
 
 	for (int i = 0; i < DATA_MEM_SIZE; i++) {
 

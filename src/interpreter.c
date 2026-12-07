@@ -18,7 +18,7 @@ void cotton_compile
 
     while (line[i] != '\0') {
 
-        if (c->comp_mem_len >= COMP_MEM_SIZE - 2) {
+        if (c->comp_mem_ptr >= COMP_MEM_SIZE - 2) {
 
         	fprintf(stderr, "cotton: i have ran out of memory.. can't compile anymore :<\n");        	
             return;
@@ -32,6 +32,7 @@ void cotton_compile
         else if (line[i] == '"') {
             
             int string_start = i + 1;
+			int string_address = c->data_mem_ptr;
 
             for (i = string_start; line[i] != '\0'; i++) {
 
@@ -43,15 +44,16 @@ void cotton_compile
 
             }
 
-            c->comp_mem[c->comp_mem_len++] = OP_PUSH_STR;
+            c->comp_mem[c->comp_mem_ptr++] = OP_PUSH_STR;
+			c->comp_mem[c->comp_mem_ptr++] = string_address;
 
             for (int j = string_start; line[j] != '\0'; j++) {
 
-                c->comp_mem[c->comp_mem_len++] = line[j];
+                c->data_mem[c->data_mem_ptr++] = line[j];
             }
 
-			c->comp_mem[c->comp_mem_len++] = '\0';
-                        
+			c->data_mem[c->data_mem_ptr++] = '\0';
+
             i++;
         }
 
@@ -66,17 +68,17 @@ void cotton_compile
 			}
 
 			// this may be a character but PUSH_INT still does the job so blehh too lazy to make a PUSH_CHAR
-			c->comp_mem[c->comp_mem_len++] = OP_PUSH_INT;
-			c->comp_mem[c->comp_mem_len++] = character;
+			c->comp_mem[c->comp_mem_ptr++] = OP_PUSH_INT;
+			c->comp_mem[c->comp_mem_ptr++] = character;
 
 			// this skips over the rest of the character so that cotton doesnt get stuck !! wowza !!
 			i += 3;
 		}
 
 		// now it resumes to it's usual "reading words character by character" behaviour :P
-
-        else {
-            
+		
+		else {
+			
             int tok_start = i;
             
             while (line[i] != ' ' && line[i] != '\0') {
@@ -118,8 +120,8 @@ void cotton_compile
 
                 if (is_int) {
 
-                    c->comp_mem[c->comp_mem_len++] = OP_PUSH_INT;
-                    c->comp_mem[c->comp_mem_len++] = atoi(tok);
+                    c->comp_mem[c->comp_mem_ptr++] = OP_PUSH_INT;
+                    c->comp_mem[c->comp_mem_ptr++] = atoi(tok);
                 } 
 
                 else {
@@ -130,8 +132,8 @@ void cotton_compile
                             
                         if (strcmp(tok, builtins[j].name) == 0) {
 
-                            c->comp_mem[c->comp_mem_len++] = OP_CALL;
-                            c->comp_mem[c->comp_mem_len++] = j;
+                            c->comp_mem[c->comp_mem_ptr++] = OP_CALL;
+                            c->comp_mem[c->comp_mem_ptr++] = j;
 
                             found_builtin = 1;
                             break;
@@ -156,7 +158,7 @@ void cotton_run
 {
     c->instruction_ptr = 0;
 
-    while (c->instruction_ptr < c->comp_mem_len) {
+    while (c->instruction_ptr < c->comp_mem_ptr) {
         
         int op = c->comp_mem[c->instruction_ptr++];
 
@@ -169,20 +171,14 @@ void cotton_run
 
 			case OP_PUSH_STR:
 
-				push(c, c->instruction_ptr);
-
-				while (c->comp_mem[c->instruction_ptr] != '\0') {
-
-					c->instruction_ptr++;
-				}
-
+				push(c, c->comp_mem[c->instruction_ptr]);
 				c->instruction_ptr++;
 				break;
 
             case OP_CALL: {
                 
                 int id = c->comp_mem[c->instruction_ptr++];
-                builtins[id].code(c);
+				builtins[id].code(c);
                 break;
             }
 

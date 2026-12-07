@@ -25,9 +25,9 @@ void cog_dotstr
 {
     int ptr = pop(c);
 
-    while (c->comp_mem[ptr] != '\0') {
+    while (c->data_mem[ptr] != '\0') {
 
-        printf("%c", c->comp_mem[ptr]);
+        printf("%c", c->data_mem[ptr]);
         ptr++;
     }
 }

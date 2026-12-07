@@ -36,10 +36,11 @@ struct Cotton {
 	int jmp_stack_ptr;
 
 	int16_t comp_mem[COMP_MEM_SIZE];
+	int comp_mem_ptr;
 	int instruction_ptr;
-	int comp_mem_len;
 	
 	unsigned char data_mem[DATA_MEM_SIZE];
+	int data_mem_ptr;
 };
 
 void cotton_init
