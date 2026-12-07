@@ -1,7 +1,6 @@
 gonna use this file for just ideas for stuff i wanna add to (cot)ton and maybe bugs i have collected and wanna fix eventually
 
 stuff i wanna add / look into at some point (in no specific order):
-- rework .s and maybe some of the interpreter so that .s can work with the compiled and data memory
 - mess around with user defined cogs, was pondering smth like uxn tal's macros,, ( was pondering about the syntax being smth like :C (ucog name) (ucog body) C: )
 - bitwise cogs?
 - memory cogs?

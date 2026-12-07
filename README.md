@@ -29,18 +29,16 @@ alongside small examples, documentation for (cot)ton can be found inside of the 
 
 as stated in the docs, since cotton still hasn't reached a stable release + knowing how i change my mind very easily, the language might be a bit unstable for the time being and hence stuff might change quite a bit between releases, so, i'll try to keep the docs up-to-date with upmost priority so everything is properly doccumented :)
 
-### cot's logo
+### cot's logo and (cot)ton's mascot
 
 ![cot](imgs/cot.png)
 
-this is cot's logo !! its a cogwheel with a cotton flower in the middle !! very cool !!
-
-### (cot)ton's mascot
-
 ![ton](imgs/ton.png)
 
-this is (cot)ton's mascot!! his name is ton!! he was drawn by me using old cotton's own colour palette!! say hi to ton!!
+these are cot's logo and (cot)ton's mascot!!
+
+the mascot's name is ton, he was drawn by me using the project's original vision's own color palette, say hi to ton!! :D
 
 ### misc
 
-did yuo knuow,.., did.,., did yuo know that if you use void linux you can get cotton from xbps-src.., yeag,., you should totally check out [my very awesome overlay](https://git.ouppyawa.xyz/null-pkgs.git/),., eyes emoji,,. ooooooo..,,
+did yuo knuow,. besides this repo,,,. you can also find cotton on [my very awesome xbps-src overlay](https://git.ouppyawa.xyz/null-pkgs.git/) and on [the neu-nix repo](https://github.com/ricardomaps/neu-nix) made by a fren of mine,., eyes emoji,,. ooooooo..,,
