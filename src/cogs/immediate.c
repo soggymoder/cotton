@@ -4,46 +4,46 @@
 void cog_if
 (Cotton *c)
 {
-    if (c->ctrl_stack_ptr >= CTRL_STACK_SIZE) {
+	if (c->ctrl_stack_ptr >= CTRL_STACK_SIZE) {
 
-        fprintf(stderr, "cotton: there are too many nested ifs, calm down!! D:\n"); 
-        return;
-    }
+		fprintf(stderr, "cotton: there are too many nested ifs, calm down!! D:\n");
+		return;
+	}
 
-    c->comp_mem[c->comp_mem_ptr++] = OP_FJMP;
-    c->ctrl_stack[c->ctrl_stack_ptr++] = c->comp_mem_ptr;
-    c->comp_mem[c->comp_mem_ptr++] = 0;
+	c->comp_mem[c->comp_mem_ptr++] = OP_FJMP;
+	c->ctrl_stack[c->ctrl_stack_ptr++] = c->comp_mem_ptr;
+	c->comp_mem[c->comp_mem_ptr++] = 0;
 }
 
 void cog_else
 (Cotton *c)
 {
-    if (c->ctrl_stack_ptr <= 0) {
+	if (c->ctrl_stack_ptr <= 0) {
 
-        fprintf(stderr, "cotton: i found an else without an if.. where'd that come from??\n"); 
-        return;
-    }
+		fprintf(stderr, "cotton: i found an else without an if.. where'd that come from??\n");
+		return;
+	}
 
-    int if_placeholder = c->ctrl_stack[--c->ctrl_stack_ptr];
+	int if_placeholder = c->ctrl_stack[--c->ctrl_stack_ptr];
 
-    c->comp_mem[c->comp_mem_ptr++] = OP_JMP;
-    c->ctrl_stack[c->ctrl_stack_ptr++] = c->comp_mem_ptr;
-    c->comp_mem[c->comp_mem_ptr++] = 0;
+	c->comp_mem[c->comp_mem_ptr++] = OP_JMP;
+	c->ctrl_stack[c->ctrl_stack_ptr++] = c->comp_mem_ptr;
+	c->comp_mem[c->comp_mem_ptr++] = 0;
 
-    c->comp_mem[if_placeholder] = c->comp_mem_ptr;
+	c->comp_mem[if_placeholder] = c->comp_mem_ptr;
 }
 
 void cog_end
 (Cotton *c)
 {
-    if (c->ctrl_stack_ptr <= 0) {
+	if (c->ctrl_stack_ptr <= 0) {
 
-        fprintf(stderr, "cotton: i found an end without an if.. where'd that come from??\n"); 
-        return;
-    }
+		fprintf(stderr, "cotton: i found an end without an if.. where'd that come from??\n");
+		return;
+	}
 
-    int target = c->ctrl_stack[--c->ctrl_stack_ptr];
-    c->comp_mem[target] = c->comp_mem_ptr;
+	int target = c->ctrl_stack[--c->ctrl_stack_ptr];
+	c->comp_mem[target] = c->comp_mem_ptr;
 }
 
 void cog_loop
@@ -71,25 +71,25 @@ void cog_until
 	}
 
 	int jmp_start = c->ctrl_stack[--c->ctrl_stack_ptr];
-	int loop_start = c->ctrl_stack[--c->ctrl_stack_ptr];	
+	int loop_start = c->ctrl_stack[--c->ctrl_stack_ptr];
 	int until_address = c->comp_mem_ptr;
 
 	c->comp_mem[c->comp_mem_ptr++] = OP_FJMP;
 	c->comp_mem[c->comp_mem_ptr++] = loop_start;
 
 	while (c->jmp_stack_ptr > jmp_start) {
-		
+
 		int jmp_placeholder = c->jmp_stack[c->jmp_stack_ptr - 1];
 
 		if (jmp_placeholder < 0) {
-			
+
 			// doing this so i can flip the value of the address around so i can index the memory array with it
 			int address = -jmp_placeholder;
 			c->comp_mem[address] = c->comp_mem_ptr;
 		}
 
 		else {
-			
+
 			c->comp_mem[jmp_placeholder] = until_address;
 		}
 
@@ -110,7 +110,7 @@ void cog_stop
 	c->comp_mem[c->comp_mem_ptr++] = OP_JMP;
 	// since stop and continue use the jump stack, i've decided that to differentiate them on until's logic, stop gets a negative value and continue gets a positive value xP
 	c->jmp_stack[c->jmp_stack_ptr++] = -c->comp_mem_ptr;
-	
+
 	c->comp_mem[c->comp_mem_ptr++] = 0;
 }
 

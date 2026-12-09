@@ -4,12 +4,12 @@ stuff i wanna add / look into at some point (in no specific order):
 - mess around with user defined cogs, was pondering smth like uxn tal's macros,, ( was pondering about the syntax being smth like :C (ucog name) (ucog body) C: )
 - bitwise cogs?
 - memory cogs?
-- some sort of tables like in lua
 - a repl (wayyyyyy in the future)
 - a browser cot interpreter (js my beloathed) (wayyyyyyyy in the future)
 
 bugs / stuff to fix:
-- nothing yet
+- clean up the interpreter a bit (again again)
+- add more guard rails and bounds checking here and there
 
 hotel:
 -trivago

@@ -2,12 +2,12 @@
 #include <stdio.h>
 
 void cotton_init
-(Cotton *c) 
+(Cotton *c)
 {
 	c->stack_ptr = 0;
 	c->ctrl_stack_ptr = 0;
 	c->jmp_stack_ptr = 0;
-	
+
 	c->comp_mem_ptr = 0;
 	c->instruction_ptr = 0;
 
@@ -20,25 +20,25 @@ void cotton_init
 }
 
 void push
-(Cotton *c, int16_t v) 
+(Cotton *c, int16_t v)
 {
-    if (c->stack_ptr >= STACK_SIZE) {
-        
-        fprintf(stderr, "cotton: stack overflow,., like the website,.., :<\n");
-        return;
-    }
+	if (c->stack_ptr >= STACK_SIZE) {
 
-    c->stack[c->stack_ptr++] = v;
+		fprintf(stderr, "cotton: stack overflow,., like the website,.., :<\n");
+		return;
+	}
+
+	c->stack[c->stack_ptr++] = v;
 }
 
 int16_t pop
-(Cotton *c) 
+(Cotton *c)
 {
-    if (c->stack_ptr <= 0) {
+	if (c->stack_ptr <= 0) {
 
-        fprintf(stderr, "cotton: stack underflow :<\n"); 
-        return 0;
-    }
+		fprintf(stderr, "cotton: stack underflow :<\n");
+		return 0;
+	}
 
-    return c->stack[--c->stack_ptr];
+	return c->stack[--c->stack_ptr];
 }

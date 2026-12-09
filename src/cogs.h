@@ -6,4 +6,6 @@
 extern Cog builtins[];
 extern Cog immediates[];
 
+extern const int builtins_count;
+
 #endif

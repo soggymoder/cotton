@@ -1,5 +1,6 @@
 #include "cotton.h"
-#include "interpreter.h"
+#include "vm.h"
+#include "compiler.h"
 #include <stdio.h>
 
 int main

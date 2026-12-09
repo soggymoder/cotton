@@ -23,13 +23,13 @@ void cog_dotchar
 void cog_dotstr
 (Cotton *c)
 {
-    int ptr = pop(c);
+	int ptr = pop(c);
 
-    while (c->data_mem[ptr] != '\0') {
+	while (c->data_mem[ptr] != '\0') {
 
-        printf("%c", c->data_mem[ptr]);
-        ptr++;
-    }
+		printf("%c", c->data_mem[ptr]);
+		ptr++;
+	}
 }
 
 
@@ -51,7 +51,7 @@ void cog_dotstack
 
 			printf("[%d] <- Top\n", c->stack[i]);
 		}
-	
+
 		else {
 
 			printf("[%d]\n", c->stack[i]);
@@ -63,7 +63,7 @@ void cog_read
 (Cotton *c)
 {
 	if (fgets((char *)c->data_mem, 256, stdin) == NULL) {
-		
+
 		return;
 	}
 
