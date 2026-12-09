@@ -1,6 +1,6 @@
-.Dd November 2026
+.Dd December 2026
 .Dt COTTON 1
-.Os cotton 0.1.2
+.Os cotton 0.2.0
 .Sh NAME
 .Nm cotton
 .Nd a tiny stack machine for the cot programming language 
@@ -13,40 +13,36 @@
 
 cotton is a small stack machine for the cot(5) programming language (inspired by Lua, Forth and Uxntal) written in C99
 
-cotton gives cot 32KiB of memory to play around with alongside room for 4096 entries for compiled instructions
+cotton gives cot a 16 bit signed value stack, 32KiB of byte addressed memory to play around with, and room for 4096 entries for compiled instructions
+
+cotton (for now) has 24 opcodes, those being responsible for a major part of how cot works beneath the hood, aside from i/o and control-flow
 
 .Sh INTERNALS
 
-cotton's internals consist of 21 files (counting with headers) (as of cotton 0.1.2) which are:
+as of v0.2.0, cotton's internals are currently organised and split in the following files:
 
 .Ss src/
 .Bl -tag -width "main.c"
 .It main.c
-reads each .cot file from head to toe and then hands each read line to the interpreter, then, it returns the results
+reads each .cot file from head to toe and hands them to the compiler, then, it runs the program
 .It Ic cotton.c
 handles the core operations of cotton: initializing the state, and, pushing and popping the stack
 .It Ic cotton.h 
-has the Cotton struct, contains the cog types, opcode definitions and the specs for Cotton
+has the Cotton struct, contains the cog types, opcode definitions and the specs for cotton
 .It Ic cogs.c
-lists all the builtin and immediate cogs Cotton knows about
+lists all the builtin and immediate cogs cotton knows about
 .It Ic cogs.h 
-declares the cogs so they can be used elsewhere inside of Cotton
-.It Ic interpreter.c
-for the compiler and the runtime for Cotton
-.It Ic interpreter.h
-where cotton_compile and cotton_run are declared to be used in loom.c
+declares the cogs so they can be used elsewhere inside of cotton
+.It vm.c
+contains the virtual machine, implements cotton's opcodes and handles executing compiled instructions
+.It vm.h
+declares cotton_run so that it can be used elsewhere inside of cotton
+.It Ic compiler.c
+handles compiling cot programs (shocking, i know)
+.It Ic compiler.h
+declares cotton_compile so that it can be used elsewhere inside of cotton
 .Ss src/cogs/
-.Bl -tag -width "arithmetic.c"
-.It Ic arithmetic.c
-has all arithmetic cogs
-.It Ic comparison.c
-has all comparison cogs
-.It Ic logic.c
-has all boolean and logical cogs
-.It Ic stack.c
-has all stack (manipulating) cogs
-.It Ic memory.c
-has all memory accessing cogs
+.Bl -tag -width "io.c"
 .It Ic io.c
 has all i/o and debugging cogs
 .It Ic immediate.c

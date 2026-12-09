@@ -1,19 +1,19 @@
 -- those who loop through the cotrooms hashtag awesome reference
 
-"kurukuru kurukuru" .s nl
+"kurukuru kurukuru" .s .nl
 
 0 0 ->
 loop
-"kurikaesu" .s nl
+"kurikaesu" .s .nl
 0 @ 1 + 0 swap ->
 0 @ 4 =
 until
 
-"furafura furafura" .s nl
+"furafura furafura" .s .nl
 
 0 0 ->
 loop
-"furakutaru" .s nl
+"furakutaru" .s .nl
 0 @ 1 + 0 swap ->
 0 @ 4 =
 until

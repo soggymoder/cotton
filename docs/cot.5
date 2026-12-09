@@ -1,6 +1,6 @@
-.Dd November 2026
+.Dd December 2026
 .Dt COT 5
-.Os cotton 0.1.2
+.Os cotton 0.2.0
 .Sh NAME
 .Nm cot
 .Nd the cot programming language
@@ -14,15 +14,16 @@ in cot, "words" are refered to as cogs - as such, there are two types of cogs:
 
 .Bl -tag -width "Cogs" 
 .It Cogs
-hardcoded words into cot - that is, words that already come with base cot
+hardcoded words that already come with cot by default
 .It UCogs 
-words that are defined by the user - that is, words that do not come with cot by default and that the user must make/define themselves (as of cot 0.1.x this isn't possible YET, however, it is smth i want to implement in the near future)
+words that are defined by the user - that is, words that do not come with cot by default and that the user must make/define themselves (as of cot 0.2.x this isn't possible YET, however, it is smth i want to implement in the near future)
+.El
 
 cot's cogs can also be divided into two types, those being:
 
 .Bl -tag -width "Immediates"
 .It Builtins
-cogs that are executed at runtime and that directly manipulate the data stack or the memory (like +, -, dup, swap, ->, @, etc.)
+cogs that are executed at runtime, so, stuff like arithmetic, data stack and memory manipulation, i/o and whatnot
 .It Immediates
 cogs that are processed at compile time to handle the control flow and the program's structure (like if, else, end, etc.)
 .El
@@ -57,8 +58,12 @@ swaps the top two values on the stack
 discards/drops the top value on the stack
 .It Ic rot
 pops the top three values, moves the top most value to the bottom
+.It Ic over
+copies the second value on the stack to the top
+.It Ic nip
+drops the second value on the stack but keeps the top value
 .It Ic ->
-pops a value and a memory address, then stores the value in that same address
+pops a value and a memory address, then stores a value in that same address
 .It Ic @
 pops a memory address and pushes the value stored at that address onto the stack
 .It Ic .n
@@ -71,7 +76,7 @@ prints a string
 prints the current state of the stack - does NOT modify the stack (its meant to be more of a debugging tool of sorts)
 .It Ic .read
 reads a line of text from the terminal, stores it in data memory and then pushes it's starting address to the stack
-.It Ic nl
+.It Ic .nl
 meant to be used alongside .n and .s, makes numbers and strings print in a new line 
 .It Ic if
 pops a value, if it's not zero, then it executes the block after it
@@ -86,7 +91,7 @@ jumps back to the loop statement that called it so long as the condition is fals
 .It Ic stop
 acts like a break statement found in many other languages, so, stops the current loop and continues the execution after its matching until statement
 .It Ic cont
-acts like a continue statement found in many other languages, so, skips the rest of the current loop and jumpts to its matching until statement
+acts like a continue statement found in many other languages, so, skips the rest of the current loop and jumps to its matching until statement
 .El
 
 NOTE: some of the cogs above are subject to change given that cot(ton) has yet to reach it's first stable release - even then, any update to any command will be doccumented here and i will also do my best to not break the whole syntax every update ;w;

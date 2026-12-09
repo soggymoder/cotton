@@ -1,21 +1,21 @@
 -- those who play around with the new cotton memory stack ooo ooooo im so cool oooo
 
-"here i will store 1 into the address of 0" .s nl
+"here i will store 1 into the address of 0" .s .nl
 0 1 ->
-0 @ .n nl
+0 @ .n .nl
 
-"now i will KILL that 1 and replacee it with another number,.,. a 2,.," .s nl
+"now i will KILL that 1 and replacee it with another number,.,. a 2,.," .s .nl
 0 2 ->
-0 @ .n nl
+0 @ .n .nl
 
-"i can also store a negative number number on an address" .s nl
+"i can also store a negative number number on an address" .s .nl
 1 -1 ->
-1 @ .n nl
+1 @ .n .nl
 
-"and i can also just use any other address so long as it is within the 32KiB of data memory cotton offers cot ofc" .s nl
+"and i can also just use any other address so long as it is within the 32KiB of data memory cotton offers cot ofc" .s .nl
 6700 67 ->
-6700 @ .n nl
+6700 @ .n .nl
 
-"i can also now overwrite the second byte of that value >:3" .s nl
+"i can also now overwrite the second byte of that value >:3" .s .nl
 6701 1 ->
-6700 @ .n nl
+6700 @ .n .nl

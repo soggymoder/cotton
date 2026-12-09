@@ -1,13 +1,13 @@
 'C' .c
 'o' .c
 't' .c
-nl
+.nl
 
 -- As said on the docs, you can also use ascii character codes to print characters :3c
 
 67  .c 
 111 .c
 116 .c
-nl
+.nl
 
 -- This also prints Cot !!

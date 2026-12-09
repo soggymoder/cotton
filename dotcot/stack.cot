@@ -1,25 +1,25 @@
 -- here's a little showcase of how yuo can use some of cot's stack manipulating cogs :D
 
-"here we have the number 1, hi 1 :D" .s nl
+"here we have the number 1, hi 1 :D" .s .nl
 1 .stk
 
-"we will now perform mythosis AND duplicate 1 so it has a buddy, say hi to 1 number 2 :D" .s nl
+"we will now perform mythosis AND duplicate 1 so it has a buddy, say hi to 1 number 2 :D" .s .nl
 dup .stk
 
-"since we kinda cant tell the difference between them ill just turn 1 number 2 into a 2 rq" .s nl
+"since we kinda cant tell the difference between them ill just turn 1 number 2 into a 2 rq" .s .nl
 drop 2 .stk
 
-"now we will do a switcheroo with them bc i felt like it lol" .s nl
+"now we will do a switcheroo with them bc i felt like it lol" .s .nl
 swap .stk
 
-"now we will give them a THIRD buddy,,. woag.,,. im so kind" .s nl
+"now we will give them a THIRD buddy,,. woag.,,. im so kind" .s .nl
 3 .stk
 
-"and now that we have 3 little guys we will do another switcheroo with them,.,. again!! with rotate instead of swap!! wow!!" .s nl
+"and now that we have 3 little guys we will do another switcheroo with them,.,. again!! with rotate instead of swap!! wow!!" .s .nl
 rot .stk
 
-"..." .s nl
+"..." .s .nl
 
-"yeah now ill just kill them bye" .s nl
+"yeah now ill just kill them bye" .s .nl
 drop drop drop .stk
 
